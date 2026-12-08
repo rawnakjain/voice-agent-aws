@@ -1,0 +1,48 @@
+{
+  "tenants": [
+    {
+      "id": "your-salon-slug",
+      "name": "Your Salon Name",
+      "phone_numbers": ["+919876543210"],
+      "timezone": "Asia/Kolkata",
+      "default_language": "hinglish",
+      "supported_languages": ["hinglish", "hindi", "english", "gujarati"],
+      "greeting": "Hi! बताइए, how can I help you?",
+      "voice": "Umbriel",
+      "business_hours": {
+        "mon": [["10:00", "20:00"]],
+        "tue": [["10:00", "20:00"]],
+        "wed": [["10:00", "20:00"]],
+        "thu": [["10:00", "20:00"]],
+        "fri": [["10:00", "21:00"]],
+        "sat": [["09:00", "21:00"]],
+        "sun": []
+      },
+      "services": [
+        {
+          "id": "haircut",
+          "name": "Haircut",
+          "duration_minutes": 45,
+          "price_inr": 800
+        }
+      ],
+      "staff": [
+        {
+          "id": "staff-1",
+          "name": "Staff Name",
+          "service_ids": ["haircut"]
+        }
+      ],
+      "booking": {
+        "provider": "mock"
+      },
+      "transfer_phone": "+919999999999",
+      "owner_phone": "+919999999999",
+      "bridge_enabled": true,
+      "recording_enabled": true,
+      "policies": {
+        "cancellation": "Free cancellation up to 4 hours before the appointment."
+      }
+    }
+  ]
+}

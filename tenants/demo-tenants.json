@@ -1,0 +1,100 @@
+{
+  "tenants": [
+    {
+      "id": "glow-salon-bandra",
+      "name": "Glow Salon Bandra",
+      "phone_numbers": ["+919876543210"],
+      "timezone": "Asia/Kolkata",
+      "default_language": "hinglish",
+      "supported_languages": ["hinglish", "hindi", "english", "gujarati"],
+      "greeting": "Hi! Glow Salon Bandra में welcome. बताइए, how can I help you?",
+      "voice": "Umbriel",
+      "business_hours": {
+        "mon": [["10:00", "20:00"]],
+        "tue": [["10:00", "20:00"]],
+        "wed": [["10:00", "20:00"]],
+        "thu": [["10:00", "20:00"]],
+        "fri": [["10:00", "21:00"]],
+        "sat": [["09:00", "21:00"]],
+        "sun": [["11:00", "18:00"]]
+      },
+      "services": [
+        {
+          "id": "haircut",
+          "name": "Haircut",
+          "duration_minutes": 45,
+          "price_inr": 800
+        },
+        {
+          "id": "hair-color",
+          "name": "Hair Color",
+          "duration_minutes": 120,
+          "price_inr": 3500
+        }
+      ],
+      "staff": [
+        {
+          "id": "priya",
+          "name": "Priya",
+          "service_ids": ["haircut", "hair-color"]
+        }
+      ],
+      "booking": {
+        "provider": "mock"
+      },
+      "transfer_phone": "+919999999901",
+      "recording_enabled": false,
+      "policies": {
+        "cancellation": "Free cancellation up to 4 hours before the appointment."
+      }
+    },
+    {
+      "id": "aurora-salon-ahmedabad",
+      "name": "Aurora Salon Ahmedabad",
+      "phone_numbers": ["+919876543211"],
+      "timezone": "Asia/Kolkata",
+      "default_language": "gujarati",
+      "supported_languages": ["gujarati", "hindi", "english", "hinglish"],
+      "greeting": "નમસ્તે! Aurora Salon Ahmedabad માં આપનું સ્વાગત છે. હું કેવી રીતે મદદ કરી શકું?",
+      "voice": "Umbriel",
+      "business_hours": {
+        "mon": [["11:00", "19:00"]],
+        "tue": [["11:00", "19:00"]],
+        "wed": [["11:00", "19:00"]],
+        "thu": [["11:00", "19:00"]],
+        "fri": [["11:00", "20:00"]],
+        "sat": [["10:00", "20:00"]],
+        "sun": []
+      },
+      "services": [
+        {
+          "id": "facial",
+          "name": "Facial",
+          "duration_minutes": 60,
+          "price_inr": 1500
+        },
+        {
+          "id": "cleanup",
+          "name": "Cleanup",
+          "duration_minutes": 30,
+          "price_inr": 700
+        }
+      ],
+      "staff": [
+        {
+          "id": "meera",
+          "name": "Meera",
+          "service_ids": ["facial", "cleanup"]
+        }
+      ],
+      "booking": {
+        "provider": "mock"
+      },
+      "transfer_phone": "+919999999902",
+      "recording_enabled": false,
+      "policies": {
+        "cancellation": "Free cancellation up to 6 hours before the appointment."
+      }
+    }
+  ]
+}

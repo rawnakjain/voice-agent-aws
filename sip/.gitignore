@@ -1,0 +1,3 @@
+certificates for local testing
+.env
+certs/*.pem

@@ -1,0 +1,118 @@
+{
+  "tenants": [
+    {
+      "id": "glow-salon-demo",
+      "name": "Glow Salon Demo",
+      "phone_numbers": [
+        "+918065532725"
+      ],
+      "timezone": "Asia/Kolkata",
+      "default_language": "hinglish",
+      "supported_languages": [
+        "hinglish",
+        "hindi",
+        "english",
+        "gujarati"
+      ],
+      "greeting": "Hi! बताइए, how can I help you?",
+      "voice": "Umbriel",
+      "business_hours": {
+        "mon": [
+          [
+            "10:00",
+            "20:00"
+          ]
+        ],
+        "tue": [
+          [
+            "10:00",
+            "20:00"
+          ]
+        ],
+        "wed": [
+          [
+            "10:00",
+            "20:00"
+          ]
+        ],
+        "thu": [
+          [
+            "10:00",
+            "20:00"
+          ]
+        ],
+        "fri": [
+          [
+            "10:00",
+            "21:00"
+          ]
+        ],
+        "sat": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "sun": [
+          [
+            "11:00",
+            "18:00"
+          ]
+        ]
+      },
+      "services": [
+        {
+          "id": "haircut",
+          "name": "Haircut",
+          "duration_minutes": 45,
+          "price_inr": 800,
+          "description": "Wash, cut, and finish"
+        },
+        {
+          "id": "hair-color",
+          "name": "Hair Color",
+          "duration_minutes": 120,
+          "price_inr": 3500,
+          "description": "Full-head color with consultation"
+        },
+        {
+          "id": "facial",
+          "name": "Facial",
+          "duration_minutes": 60,
+          "price_inr": 1500,
+          "description": "Cleanse, exfoliate, and hydrate"
+        }
+      ],
+      "staff": [
+        {
+          "id": "priya",
+          "name": "Priya",
+          "service_ids": [
+            "haircut",
+            "hair-color",
+            "facial"
+          ]
+        },
+        {
+          "id": "arjun",
+          "name": "Arjun",
+          "service_ids": [
+            "haircut",
+            "facial"
+          ]
+        }
+      ],
+      "booking": {
+        "provider": "mock"
+      },
+      "transfer_phone": "+919999999999",
+      "owner_phone": "+917378100684",
+      "bridge_enabled": true,
+      "recording_enabled": true,
+      "policies": {
+        "cancellation": "Free cancellation up to 4 hours before the appointment.",
+        "late_arrival": "Please arrive 10 minutes early. More than 15 minutes late may require rescheduling."
+      }
+    }
+  ]
+}

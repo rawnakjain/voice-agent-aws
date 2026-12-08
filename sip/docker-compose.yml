@@ -1,0 +1,58 @@
+name: whatsapp-sip-local
+
+# Local mirror of the AWS topology: LiveKit SFU + SIP service + Redis.
+# The agent worker runs on the host (see README), not in a container, so you
+# can edit agent.py and restart it quickly.
+#
+#   cp .env.example .env     # set SIP_HOSTNAME + PUBLIC_IP for your LAN
+#   ./scripts/gen-selfsigned.sh
+#   docker compose up -d
+#   .venv/bin/python scripts/setup-trunk.py --reset
+
+services:
+  redis:
+    image: redis:7-alpine
+    network_mode: host
+    command: ["redis-server", "--bind", "127.0.0.1", "--save", "", "--appendonly", "no"]
+    restart: unless-stopped
+
+  livekit:
+    image: livekit/livekit-server:latest
+    network_mode: host
+    command: ["--config", "/etc/livekit/livekit.yaml"]
+    volumes:
+      - ./livekit.yaml:/etc/livekit/livekit.yaml:ro,Z
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  sip:
+    image: livekit/sip:latest
+    network_mode: host
+    volumes:
+      - ./certs:/sip/certs:ro,Z
+    environment:
+      # Compose interpolates ${...} inside this block from ./.env
+      SIP_CONFIG_BODY: |
+        api_key: '${LIVEKIT_API_KEY}'
+        api_secret: '${LIVEKIT_API_SECRET}'
+        ws_url: 'ws://127.0.0.1:7880'
+        redis:
+          address: '127.0.0.1:6379'
+        sip_port: 5060
+        sip_hostname: '${SIP_HOSTNAME}'
+        rtp_port: 10000-10020
+        use_external_ip: ${USE_EXTERNAL_IP}
+        nat_1_to_1_ip: '${PUBLIC_IP}'
+        media_nat_1_to_1_ip: '${PUBLIC_IP}'
+        tls:
+          port: 5061
+          certs:
+            - cert_file: '/sip/certs/fullchain.pem'
+              key_file: '/sip/certs/privkey.pem'
+        logging:
+          level: ${SIP_LOG_LEVEL:-info}
+    depends_on:
+      - redis
+      - livekit
+    restart: unless-stopped

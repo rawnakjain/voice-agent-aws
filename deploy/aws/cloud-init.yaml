@@ -1,0 +1,46 @@
+#cloud-config
+# First-boot setup for the self-hosted LiveKit SIP box.
+# The application itself is copied by deploy/aws/deploy.sh and installed by
+# deploy/aws/bootstrap.sh, so this file only prepares the host.
+
+package_update: true
+package_upgrade: false
+
+packages:
+  - docker.io
+  - docker-compose-v2
+  - certbot
+  - rsync
+  - python3-venv
+  - python3-pip
+  - build-essential
+  - jq
+  - curl
+
+write_files:
+  - path: /etc/docker/daemon.json
+    owner: root:root
+    permissions: "0644"
+    content: |
+      {
+        "log-driver": "json-file",
+        "log-opts": { "max-size": "50m", "max-file": "3" }
+      }
+
+runcmd:
+  - systemctl enable --now docker
+  - usermod -aG docker ubuntu
+  - mkdir -p /home/ubuntu/app
+  - chown ubuntu:ubuntu /home/ubuntu/app
+  # t3.small has 2 GB RAM; swap keeps the agent + Docker stack stable.
+  - fallocate -l 2G /swapfile
+  - chmod 600 /swapfile
+  - mkswap /swapfile
+  - swapon /swapfile
+  - grep -q '^/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
+  - sysctl -w vm.swappiness=10
+  - |
+    cat > /etc/motd.d/livekit-sip <<'EOF'
+    LiveKit SIP voice agent.
+    App: /opt/livekit-voice-agent   Logs: docker logs, journalctl -u voice-agent
+    EOF

@@ -1,0 +1,21 @@
+# .env is intentionally tracked in this private repository.
+# Never make this repository public without removing .env from history.
+.venv/
+__pycache__/
+*.py[cod]
+.idea/
+.ruff_cache/
+*.log
+.DS_Store
+
+# Deployment artifacts that must never be committed
+deploy/*.pem
+deploy/**/*.pem
+deploy/aws/state.json
+gcp-sa.json
+sa.json
+deploy/gcp-sa.json
+
+# Generated at deploy time by sip/scripts/make-greeting.py
+/assets/greeting.wav
+/assets/greetings/
