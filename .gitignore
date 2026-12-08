@@ -1,5 +1,9 @@
-# .env is intentionally tracked in this private repository.
-# Never make this repository public without removing .env from history.
+# Secrets and local environment files — never commit these.
+.env
+.env.*
+!.env.example
+!.env.*.example
+runtime.env
 .venv/
 __pycache__/
 *.py[cod]
@@ -12,6 +16,7 @@ __pycache__/
 deploy/*.pem
 deploy/**/*.pem
 deploy/aws/state.json
+deploy/aws/state*.json*
 gcp-sa.json
 sa.json
 deploy/gcp-sa.json
