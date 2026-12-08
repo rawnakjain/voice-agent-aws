@@ -19,3 +19,7 @@ deploy/gcp-sa.json
 # Generated at deploy time by sip/scripts/make-greeting.py
 /assets/greeting.wav
 /assets/greetings/
+
+.env
+/.env
+
